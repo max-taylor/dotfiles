@@ -48,3 +48,9 @@ export PATH="$HOME/.local/bin:$PATH"
 [ -s "/Users/maxtaylor/.bun/_bun" ] && source "/Users/maxtaylor/.bun/_bun"
 
 export PATH="$HOME/Library/pnpm:$PATH"
+
+# Ghostty only injects shell integration into shells it spawns directly, not
+# tmux panes. Source it here so the ssh terminfo wrapper works inside tmux.
+if [[ -n $GHOSTTY_RESOURCES_DIR ]]; then
+  source "$GHOSTTY_RESOURCES_DIR"/shell-integration/zsh/ghostty-integration
+fi

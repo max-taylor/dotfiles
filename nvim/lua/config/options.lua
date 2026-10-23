@@ -12,3 +12,6 @@ vim.api.nvim_create_autocmd({ 'FocusGained', 'BufEnter', 'CursorHold' }, {
 })
 vim.opt.wrap = true
 vim.opt.linebreak = true -- Wrap at word boundaries
+
+-- Dedicated venv with pynvim + jupyter_client for molten-nvim (remote plugin host)
+vim.g.python3_host_prog = vim.fn.expand("~/.virtualenvs/neovim/bin/python3")

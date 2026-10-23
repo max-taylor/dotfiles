@@ -2,6 +2,11 @@ background-opacity = 0.85
 background-blur = true
 macos-titlebar-style = hidden
 
+# Over SSH: install xterm-ghostty terminfo on remote hosts (needs `tic` there),
+# falling back to TERM=xterm-256color if that fails. The ssh wrapper lives in
+# shell integration, which tmux panes don't load automatically (see .zshrc).
+shell-integration-features = ssh-env,ssh-terminfo
+
 # Every Ghostty window attaches to (or creates) the same tmux session, so
 # tmux windows/panes replace Ghostty's native tabs for multiplexing.
 # Launched via a login shell so the tmux *server* inherits Homebrew's PATH
