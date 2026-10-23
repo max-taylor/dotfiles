@@ -31,6 +31,8 @@ The setup script creates symlinks for all configurations to their expected locat
 - **Git**: `.gitconfig` symlinked from `git/`
 - **Zsh**: `.zshrc` symlinked from `zsh/`
 - **Tmux**: `.tmux.conf` symlinked from `tmux/` with TPM plugin manager
+  - Window names come from `automatic-rename-format`: `<folder, max 10 chars…> (<program>)`.
+  - **Hack:** Claude Code's binary lives at `~/.local/share/claude/versions/<version>`, so tmux sees its process name as e.g. `2.1.309`. Any `X.Y.Z` process name is mapped to `claude` by regex. If Claude tabs start showing a version, a different name, or another tool shows as `claude`, this is why. Check with `tmux list-panes -a -F '#{pane_current_command}'`.
 - **Keyboard**: Corne keyboard layout in `keyboard/corne.vil`
 
 ### Claude Code Configuration
