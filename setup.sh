@@ -51,7 +51,7 @@ mkdir -p "$CLAUDE_TARGET"
 link "$DOTFILES/.claude/claude.md" "$CLAUDE_TARGET/CLAUDE.md"
 link "$DOTFILES/.claude/rules" "$CLAUDE_TARGET/rules"
 link "$DOTFILES/.claude/output-styles" "$CLAUDE_TARGET/output-styles"
-link "$DOTFILES/.claude/settings.local.json" "$CLAUDE_TARGET/settings.local.json"
+link "$DOTFILES/.claude/settings.json" "$CLAUDE_TARGET/settings.json"
 
 mkdir -p "$CLAUDE_TARGET/skills"
 for skill in "$DOTFILES/.claude/skills/"*/; do

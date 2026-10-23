@@ -56,13 +56,14 @@ start-at-login = true
 	shift-ctrl-alt-m = ['workspace music']
 	shift-ctrl-alt-b = ['workspace bot']
 	shift-ctrl-alt-r = ['workspace resolve']
+	shift-ctrl-alt-f = ['workspace tidelo']
 
 	cmd-ctrl-alt-shift-t = 'move-node-to-workspace terminal'
 	cmd-ctrl-alt-shift-w = 'move-node-to-workspace web'
 	cmd-ctrl-alt-shift-o = 'move-node-to-workspace obsidian'
 	cmd-ctrl-alt-shift-m = 'move-node-to-workspace music'
 	cmd-ctrl-alt-shift-b = 'move-node-to-workspace bot'
-	cmd-ctrl-alt-shift-a = 'move-node-to-workspace tidelo'
+	cmd-ctrl-alt-shift-f = 'move-node-to-workspace tidelo'
 	cmd-ctrl-alt-shift-r = 'move-node-to-workspace resolve'
 
 	# See: https://nikitabobko.github.io/AeroSpace/commands#layout

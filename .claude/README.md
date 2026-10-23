@@ -6,8 +6,8 @@ Global Claude Code setup, shared by every project. `setup.sh` links it into `~/.
 | --------------------- | ----------------------------- | --------------------------------------------------------------- |
 | `claude.md`           | `~/.claude/CLAUDE.md`         | Global instructions: index of the rules and quality workflow    |
 | `rules/`              | `~/.claude/rules`             | Rule files, auto-loaded in every session                        |
-| `output-styles/`      | `~/.claude/output-styles`     | `terse`, the default style                                      |
-| `settings.local.json` | `~/.claude/settings.local.json` | Output style, permissions, hooks                              |
+| `output-styles/`      | `~/.claude/output-styles`     | `terse`, the default style (rationale in `docs/terse-style.md`) |
+| `settings.json` | `~/.claude/settings.json` | Output style, permissions, hooks                              |
 | `skills/<name>/`      | `~/.claude/skills/<name>`     | Slash-command skills, one link each                             |
 | `hooks/`              | (used in place)               | Hook scripts, referenced as `$HOME/dotfiles/.claude/hooks/...` |
 
@@ -25,7 +25,7 @@ Rules load at session start, then get buried as the context grows. The key lines
 
 Goal: stop tech debt building up from changes that re-implement existing code, derive the same state in several places, or add unrequested scope. There are three layers, each catching what the previous one misses.
 
-**1. Prevent: rules plus a per-prompt reminder.** `rules/engineering.md` holds the full process. Its summary is appended to the terse-style reminder that `settings.local.json` echoes on every prompt, so it stays in recent context.
+**1. Prevent: rules.** `rules/engineering.md` holds the full process and loads in every session.
 
 **2. Detect: `/harden`, once per repo.** It adds mechanical checks that apply to every change, whoever wrote it:
 
@@ -73,4 +73,4 @@ Requires `jq` and `shasum` (both ship with macOS).
 
 - **Rule:** add a `.md` to `rules/` (scope it with `paths:` frontmatter if needed), and list it in `claude.md` and above.
 - **Skill:** add `skills/<name>/SKILL.md`, then rerun `setup.sh` (or `ln -s` it into `~/.claude/skills`).
-- **Hook:** add the script to `hooks/` and register it in `settings.local.json` by its `$HOME/dotfiles/.claude/hooks/...` path.
+- **Hook:** add the script to `hooks/` and register it in `settings.json` by its `$HOME/dotfiles/.claude/hooks/...` path.
