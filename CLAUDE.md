@@ -15,14 +15,15 @@ The setup script creates symlinks for all configurations to their expected locat
 ## Architecture Overview
 
 ### Neovim Configuration
-- **Base**: Built on kickstart.nvim with modular plugin architecture
+- **Base**: LazyVim distribution; extras enabled in `nvim/lazyvim.json`, overrides one file per plugin
 - **Plugin Management**: Uses Lazy.nvim for plugin management
 - **Structure**:
   - `nvim/init.lua` - Main entry point, loads config and plugins
   - `nvim/lua/config/` - Core configuration (settings, remaps, commands)
   - `nvim/lua/plugins/` - Individual plugin configurations as separate files
-- **LSP Setup**: Uses Mason for LSP server management with lua_ls and ts_ls configured
-- **Key Features**: Telescope for fuzzy finding, conform.nvim for formatting, comprehensive LSP configuration
+- **LSP Setup**: LazyVim defaults plus language extras; Mason installs servers
+- **Key Features**: snacks.nvim picker for fuzzy finding, conform.nvim for formatting, molten-nvim for running `# %%` Python cells against a Jupyter kernel
+- **Hack:** molten-nvim tracks its `main` branch (`version = false`) because its `snacks.nvim` image provider is unreleased (last release v1.9.2). The released `image.nvim` provider misplaces images on redraw (molten issues #346, #322). That same commit broke auto-opening the output float for finished cells (molten issue #321), so `molten.lua` opens it from its own CursorMoved autocmd. Remove that workaround once #321 is fixed. If images or molten break after an update, the rollback steps are in the comment at the top of `nvim/lua/plugins/molten.lua`. Molten is a remote plugin: re-run `:UpdateRemotePlugins` after updating it, from a `.py` buffer (molten lazy-loads on `ft = "python"`, and an unloaded remote plugin is silently dropped from the manifest); its Python host is the venv at `~/.virtualenvs/neovim`.
 
 ### Terminal Configuration (Ghostty)
 - **Main Config**: `ghostty/config`
@@ -73,7 +74,7 @@ The setup script creates symlinks for all configurations to their expected locat
 - `Ctrl+l` - Accept Copilot suggestions (insert mode)
 
 ### Plugin Highlights
-- **Telescope**: File finding with ripgrep integration, sorted by modification time
+- **snacks.nvim picker**: File finding and grep scoped to cwd
 - **LSP**: Comprehensive setup with formatting, completion, and diagnostics
 - **Auto-save**: Configured for automatic file saving
 - **Conform**: Code formatting with stylua (Lua) and prettierd (JS/TS)

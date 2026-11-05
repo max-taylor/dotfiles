@@ -31,13 +31,27 @@
     ]
   },
   "enabledPlugins": {
-    "rust-analyzer-lsp@claude-plugins-official": true
+    "rust-analyzer-lsp@claude-plugins-official": true,
+    "runpod@runpod": true
+  },
+  "extraKnownMarketplaces": {
+    "runpod": {
+      "source": {
+        "source": "github",
+        "repo": "runpod/runpod-plugins-official"
+      }
+    }
   },
   "outputStyle": "terse",
   "effortLevel": "medium",
   "tui": "fullscreen",
   "theme": "dark",
   "autoMode": {
+    "soft_deny": [
+      "$defaults",
+      "Bash(pnpm hardhat ignition deploy:*) — robinhoodTestnet production contract deployment per this repo's README deploy steps",
+      "Bash(psql:*) — direct Postgres access flagged given Railway's direct-vs-PgBouncer DATABASE_URL distinction in this repo's README"
+    ],
     "environment": [
       "### Org-wide",
       "**Organization**: None configured",
@@ -66,11 +80,7 @@
       "**Org-specific CLiss**: None configured",
       "**Org-specific CLIs**: None configured",
       "routine under packages/, apps/, tooling/ prefixes within this repo is expected per the repo's pnpm workspace layout"
-    ],
-    "soft_deny": [
-      "$defaults",
-      "Bash(pnpm hardhat ignition deploy:*) — robinhoodTestnet production contract deployment per this repo's README deploy steps",
-      "Bash(psql:*) — direct Postgres access flagged given Railway's direct-vs-PgBouncer DATABASE_URL distinction in this repo's README"
     ]
-  }
+  },
+  "feedbackDrafts": "off"
 }

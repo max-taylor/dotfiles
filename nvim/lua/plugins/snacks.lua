@@ -1,6 +1,14 @@
 return {
   "folke/snacks.nvim",
   opts = {
+    -- Inline images for molten-nvim output (see molten.lua). force skips terminal
+    -- detection: Ghostty speaks the kitty protocol, even over SSH/tmux.
+    image = {
+      enabled = true,
+      force = true,
+      -- molten reads its image size limits from doc
+      doc = { max_width = 100, max_height = 12 },
+    },
     picker = {
       sources = {
         recent = {
