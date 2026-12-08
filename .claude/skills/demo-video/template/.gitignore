@@ -1,0 +1,5 @@
+.whisper/
+.cache/
+out/
+src/generated/
+node_modules

@@ -16,6 +16,8 @@ return {
           },
         },
       },
+      basedpyright = { enabled = false },
+      ty = {},
     },
   },
 }

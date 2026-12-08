@@ -1,11 +1,11 @@
 ---
 description: Quality pass before reporting a change done. Runs the project's checks and two fresh-context Sonnet reviewers (reuse and simplification; efficiency and altitude), fixes what they find, then stamps the diff. Use after any change adding more than 250 lines.
-allowed-tools: Read, Edit, Write, Glob, Grep, Bash, Agent
+allowed-tools: Read, Edit, Write, Glob, Grep, Bash, Agent, Skill
 ---
 
 Run this before reporting work as done. Every step works on the uncommitted change (tracked diff plus untracked files).
 
-Work silently: don't narrate steps or relay the reviewers' reports as they arrive. The only output is the step 7 report.
+Work silently: don't narrate steps or relay the reviewers' reports as they arrive. The only output is the step 8 report.
 
 ## 1. Scope
 
@@ -61,7 +61,11 @@ If a finding repeats a mistake that a lint rule could catch, or one already cove
 - a lint rule in the project's shared config, or
 - a line in the project `CLAUDE.md` or `~/.claude/rules/engineering.md`.
 
-## 6. Stamp
+## 6. Triage
+
+Run `/triage` now that the code is final, so its line numbers hold. A triage failure doesn't fail `/finish`: note it in the report and carry on.
+
+## 7. Stamp
 
 ```bash
 ~/dotfiles/.claude/hooks/stamp-finish.sh
@@ -69,6 +73,6 @@ If a finding repeats a mistake that a lint rule could catch, or one already cove
 
 This tells the Stop hook that `/finish` passed on exactly this diff. Write it only when every step above passed. The hook only blocks again once the work grows by more than 250 lines past this pass, or after a commit.
 
-## 7. Report
+## 8. Report
 
-Use the normal completion format and keep it short: one line per item, grouped, no per-reviewer breakdown. Under SURPRISES, list findings that were fixed. Under CALLS, list rejected findings with the reason, scope findings left for the user, and any proposed lint or rule additions.
+Use the normal completion format and keep it short: one line per item, grouped, no per-reviewer breakdown. Under SURPRISES, list findings that were fixed. Under CALLS, list rejected findings with the reason, scope findings left for the user, and any proposed lint or rule additions. End with the triage line.

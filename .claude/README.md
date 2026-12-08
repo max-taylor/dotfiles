@@ -62,6 +62,28 @@ The state files live in the repo's git dir, so nothing needs gitignoring: `finis
 
 Requires `jq` and `shasum` (both ship with macOS).
 
+### What to review: `/triage`
+
+Full design and rationale: `docs/triage.md`.
+
+`/finish` ends by running `/triage`, which also works alone. A fresh-context Sonnet agent sorts each hunk into a tier:
+
+- **read:** data flow, state, schemas, auth, money, public APIs, changed or deleted test expectations
+- **skim:** isolated logic covered by tests
+- **skip:** styling, formatting, renames, copy, generated files, new spec files and added test cases
+
+The agent investigates each read and skim risk. Each note says what changed, why it matters and a verdict: `OK:` (checked, fine), `BUG:` (broken, with evidence) or `CHECK:` (the question and where to look).
+
+`skills/triage/apply.sh` writes the result into the tuicr session. Read and skim hunks get a `READ:` or `SKIM:` comment, and files that are entirely skip get marked reviewed. Anything the plan misses stays unreviewed. Open it with `tuicr -w`, and use `:set noreviewed` to hide the skipped files.
+
+Three limits:
+
+- Close tuicr before triaging: the script refuses to run while tuicr is open on the repo.
+- Marks are written into tuicr's undocumented session JSON, so a tuicr update can break them. Editing a file clears its mark, which is what you want.
+- Exports include triage comments, so `claude.md` tells Claude to ignore them.
+
+Requires `tuicr`, `tmux` and `jq`.
+
 ## Other skills
 
 - `/check`: run the repo's CI checks locally.

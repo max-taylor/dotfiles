@@ -43,9 +43,12 @@
     }
   },
   "outputStyle": "terse",
+  "feedbackDrafts": "off",
   "effortLevel": "medium",
   "tui": "fullscreen",
   "theme": "dark",
+  "preferredNotifChannel": "notifications_disabled",
+  "switchModelsOnFlag": false,
   "autoMode": {
     "soft_deny": [
       "$defaults",
@@ -81,6 +84,5 @@
       "**Org-specific CLIs**: None configured",
       "routine under packages/, apps/, tooling/ prefixes within this repo is expected per the repo's pnpm workspace layout"
     ]
-  },
-  "feedbackDrafts": "off"
+  }
 }
